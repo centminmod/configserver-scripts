@@ -1,5 +1,7 @@
 # CSF Firewall v15.00 - GPLv3 Release
 
+> **Security update, December 22, 2026:** the original v15.00 code (`csf.tgz`) is affected by CVE-2026-65638, CVE-2026-65639 and CVE-2026-67402. Install [csf-patched.tgz](csf-patched.tgz) instead. If you already run v15.00, follow [the upgrade steps](#for-existing-users-v14x--v1500) again with the patched file. The version number stays at 15.00.
+
 ## 🔄 Major Changes Overview
 
 ### License Transition
@@ -198,6 +200,8 @@ Every source file updated with GPLv3 boilerplate:
 
 ### For Existing Users (v14.x → v15.00)
 
+These steps also apply the security patches to an existing v15.00 install.
+
 1. **Backup Current Configuration**
 
 ```bash
@@ -207,12 +211,18 @@ cp /usr/local/csf/version.txt /usr/local/csf/version-backup.txt
 
 2. **Update CSF**
 
+On a minimal AlmaLinux 10, Rocky Linux 10 or other EL10 server, first install the kernel modules that CSF needs. Without them the firewall cannot load its rules:
+
+```bash
+dnf -y install kernel-modules-extra-$(uname -r)
+```
+
 ```bash
 # Use manual updates from GitHub
 cd /usr/src
-wget https://github.com/centminmod/configserver-scripts/raw/refs/heads/main/csf.tgz
+wget https://github.com/centminmod/configserver-scripts/raw/refs/heads/main/csf-patched.tgz
 # Extract and run install.sh
-tar -xzf csf.tgz
+tar -xzf csf-patched.tgz
 cd csf
 sh install.sh
 ```
@@ -232,8 +242,17 @@ AUTO_UPDATES = "0"
 
 ```bash
 csf -v  # Should show v15.00
-csf -r  # Restart CSF
+csf -ra  # Restart CSF and lfd, so that lfd loads the patched code
+grep CVE-2026 /etc/csf/changelog.txt  # Should list the three fixed CVEs
 ```
+
+If you use Messenger v3 with HTTPS, also check that the old mapping is gone from the generated configuration. This should print nothing:
+
+```bash
+grep -rsn local-bin /usr/local/csf/tpl/ /var/lib/csf/csf.conf
+```
+
+If you set `MESSENGERV3PHPHANDLER` to a file that uses `/local-bin/`, PHP for the Messenger pages will stop working until you change that handler.
 
 5. **Configure Update Source** (if desired)
 - Set up your own mirror in `/etc/csf/downloadservers`. Will need to restore CSF v15.00 disabled auto update routines and version checks first.

@@ -1,10 +1,17 @@
 # Way to the Web Limited Scripts
 
+Update: December 22, 2026
+
+The original CSF v15.00 code is affected by three published security vulnerabilities. Use the patched copy, not the original `csf.tgz`:
+
+* [csf-patched.tgz](csf-patched.tgz) - CSF v15.00 with fixes for [CVE-2026-65638](https://cve.org/CVERecord?id=CVE-2026-65638), [CVE-2026-65639](https://cve.org/CVERecord?id=CVE-2026-65639) and [CVE-2026-67402](https://cve.org/CVERecord?id=CVE-2026-67402). The source is in [csf-patched](csf-patched) and the changes are listed in [csf-patched/changelog.txt](csf-patched/changelog.txt). This is a patched copy from this repo, not an official ConfigServer release. Install steps are in the [migration guide](README-gpl-csf.md#-migration-guide).
+* SHA-256 of `csf-patched.tgz`: `c5f9418af8c0ff841661218514b0daade4a3e8099ff62c744d5067e9128b163a`
+
 Update: December 20, 2025
 
 To clarify this repo is forked from original and official ConfigServer GitHub repo which released the open source GPL-v3 versions at <https://github.com/waytotheweb/scripts>. This repo's link to the following files are the original unaltered ConfigServer `.tgz` files at:
 
-* [csf.tgz](csf.tgz) - this is CSF Firewall GPLv3 open source release version v15.00 and details, changes and migration/download guide are outlined in [README-gpl-csf.md](README-gpl-csf.md). Jump to migration guide [here](README-gpl-csf.md#-migration-guide). See commit history for the file at <https://github.com/centminmod/configserver-scripts/commits/main/csf.tgz>.
+* [csf.tgz](csf.tgz) - **unpatched, kept for reference only, see the December 22, 2026 update above**. This is CSF Firewall GPLv3 open source release version v15.00 and details, changes and migration/download guide are outlined in [README-gpl-csf.md](README-gpl-csf.md). Jump to migration guide [here](README-gpl-csf.md#-migration-guide). See commit history for the file at <https://github.com/centminmod/configserver-scripts/commits/main/csf.tgz>.
 * [cmc.tgz](cmc.tgz)
 * [cmm.tgz](cmm.tgz)
 * [cmq.tgz](cmq.tgz)
